@@ -184,9 +184,10 @@ function simplify (data) {
 }
 
 function longToBigInt (value) {
-  if (typeof value === 'bigint') return value
+  const primitive = value.valueOf()
+  if (typeof primitive === 'bigint') return primitive
   if (Array.isArray(value)) return (BigInt(value[0] | 0) << 32n) | BigInt(value[1] >>> 0)
-  return BigInt(value)
+  return BigInt(primitive)
 }
 
 function equal (nbt1, nbt2) {

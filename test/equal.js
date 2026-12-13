@@ -156,5 +156,21 @@ describe('test equal', function () {
 
     expect(nbt.equal(long([2147483647, 4294967295]), long(9223372036854775807n))).to.equal(true)
     expect(nbt.equal(long([-2147483648, 0]), long(-9223372036854775808n))).to.equal(true)
+
+    class WrapperLong extends Array {
+      constructor (hi, lo, big) {
+        super(hi, lo)
+        this._big = big
+      }
+
+      valueOf () {
+        return this._big
+      }
+    }
+
+    const wrapped = new WrapperLong(0, 1, 1n)
+    expect(nbt.equal(long(wrapped), long(1n))).to.equal(true)
+    expect(nbt.equal(long(wrapped), long(2n))).to.equal(false)
+    expect(nbt.equal(long(wrapped), long([0, 1]))).to.equal(true)
   })
 })
