@@ -111,6 +111,6 @@ declare module 'prismarine-nbt' {
   // Arrays
   export function byteArray(value: number[]): { type: `${TagType.ByteArray}`, value: number[] }
   export function shortArray(value: number[]): { type: `${TagType.ShortArray}`, value: number[] }
-  export function intArray(value: number[]): { type: `${TagType.ByteArray}`, value: number[] }
+  export function intArray(value: number[]): { type: `${TagType.IntArray}`, value: number[] }
   export function longArray<T extends number[] | [number, number][] | bigint[]>(value: T): { type: `${TagType.LongArray}`, value: T }
 }
