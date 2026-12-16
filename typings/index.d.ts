@@ -16,7 +16,6 @@ declare module 'prismarine-nbt' {
   };
   export type Compound = { type: `${TagType.Compound}`, value: Record<string, undefined | Tags[TagType]> };
   export type ByteArray = { type: `${TagType.ByteArray}`, value: Byte["value"][] };
-  export type ShortArray = { type: `${TagType.ShortArray}`, value: Short["value"][] };
   export type IntArray = { type: `${TagType.IntArray}`, value: Int["value"][] };
   export type LongArray = { type: `${TagType.LongArray}`, value: Long["value"][] };
 
@@ -31,7 +30,6 @@ declare module 'prismarine-nbt' {
     List = 'list',
     Compound = 'compound',
     ByteArray = 'byteArray',
-    ShortArray = 'shortArray',
     IntArray = 'intArray',
     LongArray = 'longArray',
   }
@@ -47,7 +45,6 @@ declare module 'prismarine-nbt' {
     [TagType.List]: List<TagType>;
     [TagType.Compound]: Compound;
     [TagType.ByteArray]: ByteArray;
-    [TagType.ShortArray]: ShortArray;
     [TagType.IntArray]: IntArray;
     [TagType.LongArray]: LongArray;
   }
@@ -110,7 +107,6 @@ declare module 'prismarine-nbt' {
   export function long<T extends number | [number, number] | bigint>(value: T): { type: `${TagType.Long}`, value: T }
   // Arrays
   export function byteArray(value: number[]): { type: `${TagType.ByteArray}`, value: number[] }
-  export function shortArray(value: number[]): { type: `${TagType.ShortArray}`, value: number[] }
   export function intArray(value: number[]): { type: `${TagType.IntArray}`, value: number[] }
   export function longArray<T extends number[] | [number, number][] | bigint[]>(value: T): { type: `${TagType.LongArray}`, value: T }
 }
