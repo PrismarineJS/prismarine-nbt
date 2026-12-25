@@ -2,6 +2,7 @@
 
 'use strict'
 
+const zlib = require('zlib')
 const nbt = require('../nbt')
 const expect = require('chai').expect
 
@@ -137,5 +138,33 @@ describe('test equal', function () {
     expect(nbt.equal(nbt1, nbt3)).to.equal(false)
     expect(nbt.equal(nbt1, nbt4)).to.equal(false)
     expect(nbt.equal(nbt3, nbt4)).to.equal(false)
+  })
+
+  it('distinguishes compounds with different keys and compares list element types and contents', async function () {
+    const compA = nbt.comp({ a: nbt.int(1) })
+    const compB = nbt.comp({ b: nbt.int(1) })
+    expect(nbt.equal(compA, compB)).to.equal(false)
+
+    const ints1 = nbt.list(nbt.int([1, 2, 3]))
+    const ints2 = nbt.list(nbt.int([1, 2, 4]))
+    const intsShort = nbt.list(nbt.int([1, 2]))
+    const strings = nbt.list(nbt.string(['1', '2', '3']))
+    expect(nbt.equal(ints1, nbt.list(nbt.int([1, 2, 3])))).to.equal(true)
+    expect(nbt.equal(ints1, ints2)).to.equal(false)
+    expect(nbt.equal(ints1, intsShort)).to.equal(false)
+    expect(nbt.equal(ints1, strings)).to.equal(false)
+
+    const compList1 = nbt.list(nbt.comp([{ k: nbt.string('v1') }]))
+    const compList2 = nbt.list(nbt.comp([{ k: nbt.string('v2') }]))
+    expect(nbt.equal(compList1, nbt.list(nbt.comp([{ k: nbt.string('v1') }])))).to.equal(true)
+    expect(nbt.equal(compList1, compList2)).to.equal(false)
+  })
+
+  it('verifies EOF on gzipped little-endian buffers during format auto-detection', async function () {
+    const doc = nbt.comp({ health: nbt.int(20), name: nbt.string('Steve') }, 'Player')
+    const leGzipped = zlib.gzipSync(nbt.writeUncompressed(doc, 'little'))
+    const { parsed, type } = await nbt.parse(leGzipped)
+    expect(type).to.equal('little')
+    expect(nbt.equal(parsed, doc)).to.equal(true)
   })
 })
