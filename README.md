@@ -6,6 +6,7 @@
 
 Prismarine-NBT is a JavaScript parser and serializer for [NBT](http://wiki.vg/NBT) archives. It supports big, little, and little-varint encoded NBT files.
 
+Anvil region files (`.mca`) are containers holding multiple chunk NBT documents, not standalone NBT files. For the region container format, see [prismarine-provider-anvil](https://github.com/PrismarineJS/prismarine-provider-anvil).
 
 ## Usage
 
