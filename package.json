@@ -6,7 +6,7 @@
     "nbt",
     "minecraft"
   ],
-  "homepage": "https://github.com/prismarinejs/prismarine-nbt",
+  "homepage": "https://github.com/PrismarineJS/prismarine-nbt",
   "author": "roblabla <robinlambertz+dev@gmail.com>",
   "maintainers": [
     "roblabla <robinlambertz+dev@gmail.com",
@@ -18,12 +18,12 @@
   "types": "./typings/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/prismarinejs/prismarine-nbt"
+    "url": "https://github.com/PrismarineJS/prismarine-nbt"
   },
   "devDependencies": {
     "@types/node": "^26.5.1",
     "chai": "^6.2.1",
-    "mocha": "^11.0.1",
+    "mocha": "^12.0.3",
     "standard": "^17.0.0"
   },
   "scripts": {
