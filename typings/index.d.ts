@@ -1,7 +1,7 @@
 /// <reference types="node" resolution-mode="require"/>
 declare module 'prismarine-nbt' {
-  // @ts-expect-error - protodef is untyped
-  import type { Compiler, Interpreter } from "protodef";
+  // Ensure the types are imported (so that the declared globals are available)
+  import type {} from "protodef";
 
   export type Byte = { type: `${TagType.Byte}`, value: number };
   export type Short = { type: `${TagType.Short}`, value: number };
@@ -73,15 +73,15 @@ declare module 'prismarine-nbt' {
   export function simplify(data: Tags[TagType]): any
   export function equal(nbt1: Tags[TagType], nbt2: Tags[TagType]): boolean
   // ProtoDef compiled protocols
-  export const protos: { big: any, little: any, littleVarint: any };
+  export const protos: { big: CompiledProtoDef, little: CompiledProtoDef, littleVarint: CompiledProtoDef };
   // Big Endian protocol
-  export const proto: any;
+  export const proto: CompiledProtoDef;
   // Little Endian protocol
-  export const protoLE: any;
+  export const protoLE: CompiledProtoDef;
   // Adds prismarine-nbt types to an ProtoDef compiler instance
-  export function addTypesToCompiler(type: NBTFormat, compiler: Compiler): void;
+  export function addTypesToCompiler(type: NBTFormat, compiler: ProtodefCompiler): void;
   // Adds prismarine-nbt types to a ProtoDef interpreter instance
-  export function addTypesToInterpreter(type: NBTFormat, protodef: Interpreter): void;
+  export function addTypesToInterpreter(type: NBTFormat, protodef: ProtodefBaseCompiler): void;
 
   /** @deprecated */
   export function writeUncompressed(value: NBT, little?: boolean): Buffer;
