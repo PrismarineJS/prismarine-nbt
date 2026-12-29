@@ -77,6 +77,7 @@ async function parseAs (data, type, options = {}) {
     // Use sync to avoid uncaught async zlib errors from Node's C++ binding
     // race condition during teardown. See nodejs/node#62325, nodejs/node#61202
     data = zlib.gunzipSync(data)
+    data.startOffset = 0
   }
 
   protos[type].setVariable('noArraySizeCheck', options.noArraySizeCheck)
@@ -135,8 +136,9 @@ async function parse (data, format, callback) {
   // or there should be more tags to read, else throw unexpected EOF
   const verifyEOF = ({ buffer, size }) => {
     const readLen = size
-    const bufferLen = buffer.length - buffer.startOffset
-    const lastByte = buffer[readLen + buffer.startOffset]
+    const startOffset = buffer.startOffset || 0
+    const bufferLen = buffer.length - startOffset
+    const lastByte = buffer[readLen + startOffset]
     const nextNbtTag = lastByte === 0x0A
     if (readLen < bufferLen && !nextNbtTag) {
       throw new Error(`Unexpected EOF at ${readLen}: still have ${bufferLen - readLen} bytes to read !`)
@@ -184,7 +186,7 @@ function simplify (data) {
 }
 
 function equal (nbt1, nbt2) {
-  if (nbt1.type !== nbt2.type) return false
+  if (!nbt1 || !nbt2 || nbt1.type !== nbt2.type) return false
 
   if (nbt1.type === 'compound') {
     const nbt1Keys = Object.keys(nbt1.value)
@@ -193,16 +195,20 @@ function equal (nbt1, nbt2) {
     if (nbt1Keys.length !== nbt2Keys.length) return false
 
     for (const key of nbt1Keys) {
+      if (!Object.prototype.hasOwnProperty.call(nbt2.value, key)) return false
       if (!equal(nbt1.value[key], nbt2.value[key])) return false
     }
     return true
   }
 
   if (nbt1.type === 'list') {
-    if (nbt1.value.length !== nbt2.value.length) return false
+    if (nbt1.value.type !== nbt2.value.type) return false
+    if (nbt1.value.value.length !== nbt2.value.value.length) return false
 
-    for (let i = 0; i < nbt1.value.length; i++) {
-      if (!equal(nbt1.value[i], nbt2.value[i])) return false
+    for (let i = 0; i < nbt1.value.value.length; i++) {
+      const elem1 = { type: nbt1.value.type, value: nbt1.value.value[i] }
+      const elem2 = { type: nbt2.value.type, value: nbt2.value.value[i] }
+      if (!equal(elem1, elem2)) return false
     }
 
     return true
