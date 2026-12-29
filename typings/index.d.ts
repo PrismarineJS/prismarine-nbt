@@ -95,11 +95,11 @@ declare module 'prismarine-nbt' {
   export function parse(data: Buffer, callback: (err: Error | null, value: NBT) => any): void;
 
   // Builder methods
-  export function bool<T extends number | number[]>(val: T): { type: `${TagType.Short}`, value: T }
+  export function bool<T extends boolean | boolean[] = false>(val?: T): { type: "bool", value: T }
   export function short<T extends number | number[]>(val: T): { type: `${TagType.Short}`, value: T }
   export function byte<T extends number | number[]>(val: T): { type: `${TagType.Byte}`, value: T }
   export function string<T extends string | string[]>(val: T): { type: `${TagType.String}`, value: T }
-  export function comp<T extends object | object[]>(val: T, name?: string): { type: `${TagType.Compound}`, name?: string, value: T }
+  export function comp<T extends object | object[]>(val: T, name?: string): { type: `${TagType.Compound}`, name: string, value: T }
   export function int<T extends number | number[]>(val: T): { type: `${TagType.Int}`, value: T }
   export function list<T extends string, K extends { type: T }>(value: K): { type: `${TagType.List}`; value: { type: T | 'end', value: K } }
   export function float<T extends number | number[]>(value: T): { type: `${TagType.Float}`, value: T }
@@ -107,10 +107,10 @@ declare module 'prismarine-nbt' {
   /**
    * @param value Takes a BigInt or an array of two 32-bit integers
    */
-  export function long<T extends number | [number, number] | bigint>(value: T): { type: `${TagType.Long}`, value: T }
+  export function long<T extends number | [high: number, low: number] | bigint>(value: T): { type: `${TagType.Long}`, value: T }
   // Arrays
   export function byteArray(value: number[]): { type: `${TagType.ByteArray}`, value: number[] }
   export function shortArray(value: number[]): { type: `${TagType.ShortArray}`, value: number[] }
   export function intArray(value: number[]): { type: `${TagType.IntArray}`, value: number[] }
-  export function longArray<T extends number[] | [number, number][] | bigint[]>(value: T): { type: `${TagType.LongArray}`, value: T }
+  export function longArray<T extends number[] | [high: number, low: number][] | bigint[]>(value: T): { type: `${TagType.LongArray}`, value: T }
 }
