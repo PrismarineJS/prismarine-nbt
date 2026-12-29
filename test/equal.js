@@ -25,7 +25,6 @@ describe('test equal', function () {
           value: { test: { type: 'string', value: 'I am also a string' } }
         },
         byteArray: { type: 'byteArray', value: [1, 2, 3] },
-        shortArray: { type: 'shortArray', value: [10, 20, 30] },
         intArray: { type: 'intArray', value: [100, 200, 300] },
         longArray: { type: 'longArray', value: [[12, 34], [56, 78]] }
       }
@@ -45,7 +44,6 @@ describe('test equal', function () {
         list: nbt.list(nbt.int([100, 200, 300])),
         compound: nbt.comp({ test: nbt.string('I am also a string') }, 'test'),
         byteArray: nbt.byteArray([1, 2, 3]),
-        shortArray: nbt.shortArray([10, 20, 30]),
         intArray: nbt.intArray([100, 200, 300]),
         longArray: nbt.longArray([[12, 34], [56, 78]])
       }

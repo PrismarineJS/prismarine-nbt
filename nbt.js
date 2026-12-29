@@ -208,7 +208,7 @@ function equal (nbt1, nbt2) {
     return true
   }
 
-  if (nbt1.type === 'byteArray' || nbt1.type === 'intArray' || nbt1.type === 'shortArray') {
+  if (nbt1.type === 'byteArray' || nbt1.type === 'intArray') {
     if (nbt1.value.length !== nbt2.value.length) return false
 
     for (let i = 0; i < nbt1.value.length; i++) {
@@ -250,7 +250,6 @@ const builder = {
     return { type: 'list', value: { type, value: value?.value ?? [] } }
   },
   byteArray (value = []) { return { type: 'byteArray', value } },
-  shortArray (value = []) { return { type: 'shortArray', value } },
   intArray (value = []) { return { type: 'intArray', value } },
   longArray (value = []) { return { type: 'longArray', value } }
 }
