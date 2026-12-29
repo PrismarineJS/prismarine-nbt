@@ -4,6 +4,7 @@
   "i8": "native",
   "switch": "native",
   "compound": "native",
+  "nbtTagName": "native",
   "zigzag32": "native",
   "zigzag64": "native",
   "i16": "native",
