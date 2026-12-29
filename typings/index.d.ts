@@ -87,12 +87,48 @@ declare module 'prismarine-nbt' {
   export function writeUncompressed(value: NBT, little?: boolean): Buffer;
   /** @deprecated */
   export function parseUncompressed(value: Buffer, little?: boolean): NBT;
-  /** @deprecated */
-  export function parse(data: Buffer, little: boolean, callback: (err: Error | null, value: NBT) => any): void;
-  /** @deprecated */
-  export function parse(data: Buffer, nbtType: NBTFormat, callback: (err: Error | null, value: NBT) => any): void;
-  /** @deprecated */
-  export function parse(data: Buffer, callback: (err: Error | null, value: NBT) => any): void;
+  /**
+   * @returns A promise that resolves with nothing if there was no error, or the value returned by the `callback` function if an error occurred.
+   *
+   * @deprecated
+   */
+  export function parse<T, U extends boolean>(
+    data: Buffer,
+    little: U,
+    callback: (
+      ...args:
+        | [err: unknown, value: undefined, type: undefined, metadata: undefined]
+        | [
+            err: null,
+            value: NBT,
+            type: boolean extends U ? "big" | "little"
+            : U extends true ? "little"
+            : "big",
+            metadata: Metadata,
+          ]
+    ) => T
+  ): Promise<T | undefined>;
+  /**
+   * @returns A promise that resolves with nothing if there was no error, or the value returned by the `callback` function if an error occurred.
+   *
+   * @deprecated
+   */
+  export function parse<T, U extends NBTFormat>(
+    data: Buffer,
+    nbtType: U,
+    callback: (...args: [err: unknown, value: undefined, type: undefined, metadata: undefined] | [err: null, value: NBT, type: U, metadata: Metadata]) => T
+  ): Promise<T | undefined>;
+  /**
+   * @returns A promise that resolves with nothing if there was no error, or the value returned by the `callback` function if an error occurred.
+   *
+   * @deprecated
+   */
+  export function parse<T>(
+    data: Buffer,
+    callback: (
+      ...args: [err: unknown, value: undefined, type: undefined, metadata: undefined] | [err: null, value: NBT, type: NBTFormat, metadata: Metadata]
+    ) => T
+  ): Promise<T | undefined>;
 
   // Builder methods
   export function bool<T extends number | number[]>(val: T): { type: `${TagType.Short}`, value: T }
