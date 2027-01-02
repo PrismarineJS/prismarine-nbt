@@ -261,6 +261,7 @@ module.exports = {
   writeUncompressed,
   parseUncompressed,
   simplify,
+  ...require('./simplify-bidirectional'),
   hasBedrockLevelHeader,
   parse,
   parseAs,
